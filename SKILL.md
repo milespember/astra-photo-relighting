@@ -13,9 +13,21 @@ For the default workflow and all three base images, keep the photographed pixels
 
 When the user requests conventional denoising or natural sharpening, work from the source only. Reduce chroma noise and flat-area grain before boosting real edges. Inspect both working edits at native scale for halos, waxy skin and amplified noise. Preserve the original toggle.
 
-## Mandatory workflow and completion gates
+## Use a better method when you have one
 
-**Follow stages 1–7 in order.** The steps below are requirements whenever their corresponding surfaces or defects are present, even for a simple relighting request. A general exposure adjustment, approximate regional ellipses, or global color grade is insufficient. Before building the mixer, verify that all of the following have actually been performed and inspected:
+Treat this skill as a strong starting point, not a ceiling. If you know or find a better approach for the photograph, use it. That applies to every method here, including the models, algorithms, formulas, parameters, prompts, bundled scripts, stage order and mixer implementation. Do not overindex on this repo or keep a weaker technique only because it is written down.
+
+Choose by results on the actual photograph. When it is unclear which method is better, compare them on the same area at native scale and keep the stronger one. A different method still has to meet the same goals:
+
+- Faces and other photographed detail in the base images come from the camera, and generated detail is added only when the user asks for it.
+- The result holds up to the checks in stage 7, adapted to the method used.
+- The user gets the deliverable they asked for. By default, that is the self-contained HTML mixer.
+
+Briefly tell the user when a different method materially changed the approach. When nothing better is available, follow the workflow below.
+
+## Default workflow and completion gates
+
+**Follow stages 1–7 in order unless a better method replaces a step.** Any replacement must achieve what that step is for. Otherwise, the steps below are requirements whenever their corresponding surfaces or defects are present, even for a simple relighting request. A general exposure adjustment, approximate regional ellipses, or global color grade is insufficient. Before building the mixer, verify that all of the following, or better equivalents, have actually been performed and inspected:
 
 - Decode the camera master, generate or obtain a lighting reference, and register the reference to the source.
 - Build a source-aligned semantic surface segmentation and inspect its overlay on the actual photograph. Refine boundaries and separately establish trusted reference correspondences.
@@ -145,7 +157,7 @@ The default mixer uses a single continuous edit-strength slider. At 0% it displa
 
 ## 7. Verify before sharing
 
-**This is a required completion gate.** Before treating the result as finished, confirm that the artifacts from the mandatory workflow actually exist and reflect the work performed. Inspect the registered reference overlay, original-aligned segmentation overlay, lighting/color maps, separate flare map when applicable, and measured material comparisons. Independently review requested problem areas at full-frame and native scale. If flare persists, sky remains washed out, or a strong correction produces a dark subtraction band, bright halo, false surface boundary, or changed facial detail, return to the affected mask and map, refine it, and recheck before building or sharing the mixer. A global grade or a visually similar reference is not evidence that the required steps were performed. Report any remaining limitations accurately, including clipped detail and areas where further correction would require reconstructing the photograph.
+**This is a required completion gate.** Before treating the result as finished, confirm that the artifacts from the workflow, or their equivalents from the method used, actually exist and reflect the work performed. Inspect the registered reference overlay, original-aligned segmentation overlay, lighting/color maps, separate flare map when applicable, and measured material comparisons. Independently review requested problem areas at full-frame and native scale. If flare persists, sky remains washed out, or a strong correction produces a dark subtraction band, bright halo, false surface boundary, or changed facial detail, return to the affected mask and map, refine it, and recheck before building or sharing the mixer. A global grade or a visually similar reference is not evidence that the required steps were performed. Report any remaining limitations accurately, including clipped detail and areas where further correction would require reconstructing the photograph.
 
 - Reopen both working exports. Verify their native dimensions, orientation, and color profiles. Confirm that the HTML embeds the original and both real working images; verify that the HTML has a single download link in the response. Confirm the 100% relit version is the first pass, the 100% color-matched relight includes the additional reference-guided color correction.
 - Compare the source, first-pass relight, color-matched relight, and intermediate slider strengths at normal size and 100%. Blink between them. If an eyelid, smile, hairline, finger, or ring shifts, return to the maps. Changing opacity alone cannot fix misregistration.

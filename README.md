@@ -49,6 +49,8 @@ Attach a photo and ask for what you want:
 6. Build the HTML mixer.
 7. Check the result at full size before sharing it.
 
+These steps are the default, not a limit. If the model knows a better method for your photo, the skill tells it to use that instead.
+
 [SKILL.md](SKILL.md) has the full instructions.
 
 ## Build a mixer yourself
